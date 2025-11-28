@@ -1,0 +1,52 @@
+{
+  "name": "ia-hub",
+  "version": "1.0.1", 
+  "main": "main.js",
+  "description": "Hub de Inteligência Artificial",
+  "author": "Julio Taylor",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "release": "electron-builder --publish always"
+  },
+  "build": {
+    "appId": "com.julio.aihub",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Julio-Taylor",
+        "repo": "ia-hub-release" 
+      }
+    ],
+    "productName": "IA Hub",
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "icon": "assets/icon.ico",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
+    }
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^16.4.0",
+    "electron-log": "^5.1.0",
+    "electron-updater": "^6.1.7",
+    "mysql2": "^3.9.0",
+    "openai": "^4.28.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
